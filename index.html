@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PCD Image Processing</title><link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+<header><div class="brand">PCD <span>IMAGE PROCESSING</span></div><p>Aplikasi Pengolahan Citra Digital</p></header>
+<main>
+<section class="intro"><span class="tag">UAS PENGOLAHAN CITRA DIGITAL</span><h1>Pengolahan Citra dalam Satu Aplikasi</h1><p>Unggah gambar, pilih fitur, lalu lihat hasil pemrosesan langsung di browser.</p></section>
+<section class="panel">
+<h2>1. Masukkan gambar</h2>
+<div class="grid">
+<label>Gambar utama *<input id="image" type="file" accept="image/*"></label>
+<label>Gambar kedua / referensi<input id="image2" type="file" accept="image/*"></label>
+<label>Kategori fitur<select id="category"><option value="warna">Konversi Warna</option><option value="piksel">Operasi Piksel</option><option value="histogram">Histogram Citra</option><option value="geometri">Transformasi Geometri</option><option value="pemulihan">Pemulihan Citra</option></select></label>
+<label>Operasi<select id="operation"></select></label>
+</div><div id="parameters" class="grid params"></div>
+<button id="process">Proses Gambar</button><p id="message" role="status"></p>
+</section>
+<section class="panel"><h2>2. Hasil pengolahan</h2><div id="results" class="results"><p>Hasil akan tampil di sini setelah gambar diproses.</p></div><canvas id="histogram" width="700" height="300" hidden></canvas></section>
+<section class="info">
+<article><h3>Konversi Warna</h3><p>Grayscale, biner, HSV, dan YCbCr.</p></article>
+<article><h3>Operasi Piksel</h3><p>Aritmetika, logika, brightness, contrast, negative, dan thresholding.</p></article>
+<article><h3>Histogram</h3><p>Analisis, normalisasi, matching, dan stretching.</p></article>
+<article><h3>Transformasi</h3><p>Translasi, rotasi, scaling, dan flipping.</p></article>
+<article><h3>Pemulihan Citra</h3><p>Salt-and-Pepper Noise dan Median Filter.</p></article>
+</section><footer>Proyek UAS Pengolahan Citra Digital · Ilmu Komputer</footer>
+</main><script src="static/script.js"></script></body></html>
