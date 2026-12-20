@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PCD Image Processing</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="top">
+  <div class="brand">PCD <span>IMAGE PROCESSING</span></div>
+  <p>Aplikasi Pengolahan Citra Digital</p>
+</header>
+<main class="container">
+  <section class="intro">
+    <div>
+      <span class="tag">UAS PENGOLAHAN CITRA DIGITAL</span>
+      <h1>Pengolahan Citra dalam Satu Aplikasi</h1>
+      <p>Unggah gambar, pilih fitur, lalu lihat hasil pemrosesan secara langsung.</p>
+    </div>
+  </section>
+
+  {% if error %}<div class="alert">{{ error }}</div>{% endif %}
+
+  <section class="panel">
+    <h2>1. Masukkan gambar</h2>
+    <form action="/process" method="post" enctype="multipart/form-data">
+      <div class="form-grid">
+        <label class="field">
+          <span>Gambar utama *</span>
+          <input type="file" name="image" accept="image/*" required>
+        </label>
+        <label class="field">
+          <span>Gambar kedua / referensi (jika diperlukan)</span>
+          <input type="file" name="image2" accept="image/*">
+        </label>
+        <label class="field">
+          <span>Kategori fitur</span>
+          <select name="category" id="category">
+            <option value="warna">Konversi Warna</option>
+            <option value="piksel">Operasi Piksel</option>
+            <option value="histogram">Histogram Citra</option>
+            <option value="geometri">Transformasi Geometri</option>
+            <option value="pemulihan">Pemulihan Citra (NPM terakhir 9)</option>
+          </select>
+        </label>
+        <label class="field">
+          <span>Operasi</span>
+          <select name="operation" id="operation"></select>
+        </label>
+      </div>
+
+      <div id="parameters" class="params"></div>
+      <button type="submit">Proses Gambar</button>
+    </form>
+  </section>
+
+  {% if result_url %}
+  <section class="panel">
+    <h2>2. Hasil pengolahan</h2>
+    <p class="description">{{ description }}</p>
+    <div class="results">
+      <div class="image-card"><h3>Gambar asli</h3><img src="{{ original_url }}" alt="Gambar asli"><a href="{{ original_url }}" download>Unduh gambar asli</a></div>
+      {% if noisy_url %}<div class="image-card"><h3>Gambar terkena noise</h3><img src="{{ noisy_url }}" alt="Salt and pepper noise"><a href="{{ noisy_url }}" download>Unduh gambar noise</a></div>{% endif %}
+      <div class="image-card"><h3>Hasil proses</h3><img src="{{ result_url }}" alt="Hasil proses"><a href="{{ result_url }}" download>Unduh hasil</a></div>
+    </div>
+    {% if hist_url %}<div class="hist"><h3>Visualisasi histogram</h3><img src="{{ hist_url }}" alt="Histogram"><a href="{{ hist_url }}" download>Unduh histogram</a></div>{% endif %}
+  </section>
+  {% endif %}
+
+  <section class="info-grid">
+    <article><h3>Konversi Warna</h3><p>Grayscale, biner, HSV, dan YCbCr.</p></article>
+    <article><h3>Operasi Piksel</h3><p>Aritmetika, logika, brightness, contrast, negative, dan thresholding.</p></article>
+    <article><h3>Histogram</h3><p>Analisis, normalisasi, matching, dan stretching.</p></article>
+    <article><h3>Transformasi</h3><p>Translasi, rotasi, scaling, dan flipping.</p></article>
+    <article><h3>Pemulihan Citra</h3><p>Salt-and-Pepper Noise dan Median Filter untuk NPM terakhir 9.</p></article>
+  </section>
+  <footer>Proyek UAS Pengolahan Citra Digital · Ilmu Komputer</footer>
+</main>
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
